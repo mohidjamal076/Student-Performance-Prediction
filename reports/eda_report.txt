@@ -1,0 +1,90 @@
+Rows: 1044   Columns: 34
+Column names: school, sex, age, address, famsize, Pstatus, Medu, Fedu, Mjob, Fjob, reason, guardian, traveltime, studytime, failures, schoolsup, famsup, paid, activities, nursery, higher, internet, romantic, famrel, freetime, goout, Dalc, Walc, health, absences, G1, G2, G3, subject
+Numerical: age, Medu, Fedu, traveltime, studytime, failures, famrel, freetime, goout, Dalc, Walc, health, absences, G1, G2, G3
+Categorical: school, sex, address, famsize, Pstatus, Mjob, Fjob, reason, guardian, schoolsup, famsup, paid, activities, nursery, higher, internet, romantic, subject
+Missing values: 0
+Duplicate rows: 0
+
+Consistency checks
+  G3 = 0: 53 rows
+  G3 = 0 with zero absences: 53 rows
+  Negative absences: 0
+  Age outside 15-22: 0
+
+Target classes
+G3
+Poor       230
+Average    610
+Good       204
+
+Rows and mean G3 by subject
+            count   mean   std
+subject                       
+Math          395  10.42  4.58
+Portuguese    649  11.91  3.23
+
+Target classes by subject
+G3          Poor  Average  Good
+subject                        
+Math         130      192    73
+Portuguese   100      418   131
+
+Unique students (matched on background columns): 662
+Students appearing in both subjects: 366
+
+Correlation with G3
+G2            0.911
+G1            0.809
+Medu          0.201
+studytime     0.162
+Fedu          0.160
+famrel        0.054
+absences     -0.046
+freetime     -0.065
+health       -0.080
+goout        -0.098
+traveltime   -0.103
+Walc         -0.116
+age          -0.125
+Dalc         -0.130
+failures     -0.383
+
+Numerical summary
+             count   mean   std   min   25%   50%   75%   max
+age         1044.0  16.73  1.24  15.0  16.0  17.0  18.0  22.0
+Medu        1044.0   2.60  1.12   0.0   2.0   3.0   4.0   4.0
+Fedu        1044.0   2.39  1.10   0.0   1.0   2.0   3.0   4.0
+traveltime  1044.0   1.52  0.73   1.0   1.0   1.0   2.0   4.0
+studytime   1044.0   1.97  0.83   1.0   1.0   2.0   2.0   4.0
+failures    1044.0   0.26  0.66   0.0   0.0   0.0   0.0   3.0
+famrel      1044.0   3.94  0.93   1.0   4.0   4.0   5.0   5.0
+freetime    1044.0   3.20  1.03   1.0   3.0   3.0   4.0   5.0
+goout       1044.0   3.16  1.15   1.0   2.0   3.0   4.0   5.0
+Dalc        1044.0   1.49  0.91   1.0   1.0   1.0   2.0   5.0
+Walc        1044.0   2.28  1.29   1.0   1.0   2.0   3.0   5.0
+health      1044.0   3.54  1.42   1.0   3.0   4.0   5.0   5.0
+absences    1044.0   4.43  6.21   0.0   0.0   2.0   6.0  75.0
+G1          1044.0  11.21  2.98   0.0   9.0  11.0  13.0  19.0
+G2          1044.0  11.25  3.29   0.0   9.0  11.0  13.0  19.0
+G3          1044.0  11.34  3.86   0.0  10.0  11.0  14.0  20.0
+
+Categorical summary
+           count unique         top freq
+school      1044      2          GP  772
+sex         1044      2           F  591
+address     1044      2           U  759
+famsize     1044      2         GT3  738
+Pstatus     1044      2           T  923
+Mjob        1044      5       other  399
+Fjob        1044      5       other  584
+reason      1044      4      course  430
+guardian    1044      3      mother  728
+schoolsup   1044      2          no  925
+famsup      1044      2         yes  640
+paid        1044      2          no  824
+activities  1044      2          no  528
+nursery     1044      2         yes  835
+higher      1044      2         yes  955
+internet    1044      2         yes  827
+romantic    1044      2          no  673
+subject     1044      2  Portuguese  649

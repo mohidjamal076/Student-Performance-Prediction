@@ -1,0 +1,4 @@
+model,original_cv_f1,tuned_cv_f1,change,best_params
+KNN,0.7920531404631086,0.8137534587871319,0.021700318324023304,"{""clf__metric"": ""manhattan"", ""clf__n_neighbors"": 5, ""clf__weights"": ""uniform"", ""pre__num__scale"": ""StandardScaler""}"
+SVM,0.8482224533202853,0.8655750650997759,0.017352611779490545,"{""pre__num__scale"": ""MinMaxScaler"", ""clf__estimator__kernel"": ""rbf"", ""clf__estimator__gamma"": 0.03, ""clf__estimator__C"": 92.36708571873865}"
+Random Forest,0.8725413461007697,0.8711610675655961,-0.0013802785351736402,"{""clf__n_estimators"": 400, ""clf__min_samples_split"": 5, ""clf__min_samples_leaf"": 1, ""clf__max_features"": 0.6, ""clf__max_depth"": null}"

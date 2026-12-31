@@ -1,0 +1,136 @@
+{
+  "model_name": "Logistic Regression",
+  "variant": "original",
+  "model_version": "4.0.0",
+  "training_date": "2026-12-31T05:47:52.389683+00:00",
+  "n_input_features": 10,
+  "engineered_features": [
+    "grade_trend"
+  ],
+  "categories": [
+    "Poor",
+    "Average",
+    "Good"
+  ],
+  "probability_column_order": [
+    "Average",
+    "Good",
+    "Poor"
+  ],
+  "best_params": {},
+  "test_metrics": {
+    "accuracy": 0.8557692307692307,
+    "macro_precision": 0.8332944832944832,
+    "macro_recall": 0.887687099073414,
+    "macro_f1": 0.8531765909458345,
+    "weighted_f1": 0.8575199985076426,
+    "poor_recall": 0.9347826086956522
+  },
+  "test_metrics_by_subject": {
+    "Math": {
+      "accuracy": 0.8648648648648649,
+      "macro_precision": 0.8547892720306512,
+      "macro_recall": 0.8853479853479854,
+      "macro_f1": 0.8645833333333334,
+      "weighted_f1": 0.8633566602316602,
+      "poor_recall": 0.9615384615384616
+    },
+    "Portuguese": {
+      "accuracy": 0.8507462686567164,
+      "macro_precision": 0.802911877394636,
+      "macro_recall": 0.8806726266496382,
+      "macro_f1": 0.8298001175778954,
+      "weighted_f1": 0.8564656874358368,
+      "poor_recall": 0.9
+    }
+  },
+  "subjects": [
+    "Math",
+    "Portuguese"
+  ],
+  "split_method": "StratifiedGroupKFold, grouped by matched student",
+  "confusion_matrix": [
+    [
+      43,
+      3,
+      0
+    ],
+    [
+      17,
+      98,
+      7
+    ],
+    [
+      0,
+      3,
+      37
+    ]
+  ],
+  "cv_metrics": {
+    "cv_macro_f1": 0.862565552081051,
+    "cv_std": 0.02410708291144467,
+    "train_macro_f1": 0.8755547356545561
+  },
+  "features": {
+    "G1": {
+      "type": "number",
+      "min": 3.0,
+      "max": 19.0
+    },
+    "G2": {
+      "type": "number",
+      "min": 0.0,
+      "max": 19.0
+    },
+    "failures": {
+      "type": "number",
+      "min": 0.0,
+      "max": 3.0
+    },
+    "absences": {
+      "type": "number",
+      "min": 0.0,
+      "max": 75.0
+    },
+    "studytime": {
+      "type": "number",
+      "min": 1.0,
+      "max": 4.0
+    },
+    "Medu": {
+      "type": "number",
+      "min": 0.0,
+      "max": 4.0
+    },
+    "Fedu": {
+      "type": "number",
+      "min": 0.0,
+      "max": 4.0
+    },
+    "internet": {
+      "type": "category",
+      "values": [
+        "no",
+        "yes"
+      ]
+    },
+    "age": {
+      "type": "number",
+      "min": 15.0,
+      "max": 22.0
+    },
+    "subject": {
+      "type": "category",
+      "values": [
+        "Math",
+        "Portuguese"
+      ]
+    }
+  },
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.6.0",
+    "joblib": "1.6.0"
+  }
+}
