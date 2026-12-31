@@ -1,4 +1,4 @@
 model,original_cv_f1,tuned_cv_f1,change,best_params
-KNN,0.7920531404631086,0.8137534587871319,0.021700318324023304,"{""clf__metric"": ""manhattan"", ""clf__n_neighbors"": 5, ""clf__weights"": ""uniform"", ""pre__num__scale"": ""StandardScaler""}"
-SVM,0.8482224533202853,0.8655750650997759,0.017352611779490545,"{""pre__num__scale"": ""MinMaxScaler"", ""clf__estimator__kernel"": ""rbf"", ""clf__estimator__gamma"": 0.03, ""clf__estimator__C"": 92.36708571873865}"
-Random Forest,0.8725413461007697,0.8711610675655961,-0.0013802785351736402,"{""clf__n_estimators"": 400, ""clf__min_samples_split"": 5, ""clf__min_samples_leaf"": 1, ""clf__max_features"": 0.6, ""clf__max_depth"": null}"
+KNN,0.8150021999589515,0.8357954338018891,0.02079323384293763,"{""clf__metric"": ""manhattan"", ""clf__n_neighbors"": 7, ""clf__weights"": ""distance"", ""pre__num__scale"": ""StandardScaler""}"
+SVM,0.841996403520459,0.8632250266328408,0.021228623112381828,"{""pre__num__scale"": ""MinMaxScaler"", ""clf__estimator__kernel"": ""linear"", ""clf__estimator__gamma"": 0.03, ""clf__estimator__C"": 92.36708571873865}"
+Random Forest,0.8628342034991853,0.8640605221492491,0.0012263186500638401,"{""clf__n_estimators"": 400, ""clf__min_samples_split"": 2, ""clf__min_samples_leaf"": 2, ""clf__max_features"": 0.6, ""clf__max_depth"": 16}"

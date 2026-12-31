@@ -3,7 +3,7 @@ Train rows: 836   Test rows: 208   Duplicates removed: 0
 Train students: 527   Test students: 135   Shared: 0
 Split and cross-validation: StratifiedGroupKFold
 Model inputs (10): G1, G2, failures, absences, studytime, Medu, Fedu, internet, age, subject
-Engineered features kept: grade_trend
+Engineered features kept: grade_mean
 Features and tuning were chosen on the same folds, so CV scores are slightly optimistic.
 Test classes by subject
 G3          Poor  Average  Good
@@ -11,7 +11,7 @@ subject
 Math          26       35    13
 Portuguese    20       87    27
 Baseline (always majority) CV macro F1: 0.246
-Selected: Logistic Regression (original), the simplest model within 0.01 of the best CV macro F1 (0.873)
+Selected: Logistic Regression (original), the simplest model within 0.01 of the best CV macro F1 (0.864)
 Selected model CV macro F1 with G1/G2: 0.863, without: 0.458
 Tuned CV scores are slightly optimistic (same folds used to tune).
 
@@ -19,117 +19,63 @@ Tuned CV scores are slightly optimistic (same folds used to tune).
 Logistic Regression (original)
               precision    recall  f1-score   support
 
-        Poor       0.72      0.93      0.81        46
-     Average       0.94      0.80      0.87       122
-        Good       0.84      0.93      0.88        40
+        Poor       0.70      0.93      0.80        46
+     Average       0.95      0.80      0.87       122
+        Good       0.84      0.95      0.89        40
 
     accuracy                           0.86       208
    macro avg       0.83      0.89      0.85       208
-weighted avg       0.87      0.86      0.86       208
+weighted avg       0.88      0.86      0.86       208
 
 Confusion matrix (rows = actual, columns = predicted)
          Poor  Average  Good
 Poor       43        3     0
-Average    17       98     7
-Good        0        3    37
+Average    18       97     7
+Good        0        2    38
 
 ============================================================
 KNN (original)
               precision    recall  f1-score   support
 
-        Poor       0.81      0.63      0.71        46
-     Average       0.79      0.92      0.85       122
-        Good       0.90      0.70      0.79        40
+        Poor       0.79      0.67      0.73        46
+     Average       0.82      0.90      0.86       122
+        Good       0.89      0.78      0.83        40
 
-    accuracy                           0.81       208
-   macro avg       0.83      0.75      0.78       208
-weighted avg       0.82      0.81      0.81       208
+    accuracy                           0.83       208
+   macro avg       0.83      0.78      0.81       208
+weighted avg       0.83      0.83      0.82       208
 
 Confusion matrix (rows = actual, columns = predicted)
          Poor  Average  Good
-Poor       29       17     0
-Average     7      112     3
-Good        0       12    28
+Poor       31       15     0
+Average     8      110     4
+Good        0        9    31
 
 ============================================================
 Decision Tree (original)
               precision    recall  f1-score   support
 
-        Poor       0.80      0.78      0.79        46
-     Average       0.85      0.90      0.87       122
-        Good       0.91      0.75      0.82        40
+        Poor       0.67      0.78      0.72        46
+     Average       0.86      0.83      0.84       122
+        Good       0.92      0.82      0.87        40
 
-    accuracy                           0.85       208
-   macro avg       0.85      0.81      0.83       208
-weighted avg       0.85      0.85      0.85       208
+    accuracy                           0.82       208
+   macro avg       0.81      0.81      0.81       208
+weighted avg       0.83      0.82      0.82       208
 
 Confusion matrix (rows = actual, columns = predicted)
          Poor  Average  Good
 Poor       36       10     0
-Average     9      110     3
-Good        0       10    30
+Average    18      101     3
+Good        0        7    33
 
 ============================================================
 Random Forest (original)
               precision    recall  f1-score   support
 
-        Poor       0.76      0.91      0.83        46
-     Average       0.94      0.84      0.89       122
-        Good       0.86      0.93      0.89        40
-
-    accuracy                           0.88       208
-   macro avg       0.85      0.89      0.87       208
-weighted avg       0.88      0.88      0.88       208
-
-Confusion matrix (rows = actual, columns = predicted)
-         Poor  Average  Good
-Poor       42        4     0
-Average    13      103     6
-Good        0        3    37
-
-============================================================
-SVM (original)
-              precision    recall  f1-score   support
-
-        Poor       0.67      0.93      0.78        46
-     Average       0.92      0.77      0.84       122
-        Good       0.83      0.88      0.85        40
-
-    accuracy                           0.83       208
-   macro avg       0.81      0.86      0.82       208
-weighted avg       0.85      0.83      0.83       208
-
-Confusion matrix (rows = actual, columns = predicted)
-         Poor  Average  Good
-Poor       43        3     0
-Average    21       94     7
-Good        0        5    35
-
-============================================================
-KNN (tuned)
-              precision    recall  f1-score   support
-
-        Poor       0.79      0.65      0.71        46
-     Average       0.81      0.90      0.85       122
-        Good       0.88      0.75      0.81        40
-
-    accuracy                           0.82       208
-   macro avg       0.83      0.77      0.79       208
-weighted avg       0.82      0.82      0.81       208
-
-Confusion matrix (rows = actual, columns = predicted)
-         Poor  Average  Good
-Poor       30       16     0
-Average     8      110     4
-Good        0       10    30
-
-============================================================
-SVM (tuned)
-              precision    recall  f1-score   support
-
-        Poor       0.72      0.93      0.81        46
+        Poor       0.72      0.91      0.81        46
      Average       0.94      0.81      0.87       122
-        Good       0.86      0.93      0.89        40
+        Good       0.84      0.95      0.89        40
 
     accuracy                           0.86       208
    macro avg       0.84      0.89      0.86       208
@@ -137,26 +83,80 @@ weighted avg       0.88      0.86      0.86       208
 
 Confusion matrix (rows = actual, columns = predicted)
          Poor  Average  Good
+Poor       42        4     0
+Average    16       99     7
+Good        0        2    38
+
+============================================================
+SVM (original)
+              precision    recall  f1-score   support
+
+        Poor       0.69      0.93      0.80        46
+     Average       0.94      0.79      0.86       122
+        Good       0.84      0.93      0.88        40
+
+    accuracy                           0.85       208
+   macro avg       0.83      0.88      0.84       208
+weighted avg       0.87      0.85      0.85       208
+
+Confusion matrix (rows = actual, columns = predicted)
+         Poor  Average  Good
 Poor       43        3     0
-Average    17       99     6
+Average    19       96     7
 Good        0        3    37
+
+============================================================
+KNN (tuned)
+              precision    recall  f1-score   support
+
+        Poor       0.84      0.70      0.76        46
+     Average       0.86      0.93      0.90       122
+        Good       0.95      0.90      0.92        40
+
+    accuracy                           0.88       208
+   macro avg       0.88      0.84      0.86       208
+weighted avg       0.87      0.88      0.87       208
+
+Confusion matrix (rows = actual, columns = predicted)
+         Poor  Average  Good
+Poor       32       14     0
+Average     6      114     2
+Good        0        4    36
+
+============================================================
+SVM (tuned)
+              precision    recall  f1-score   support
+
+        Poor       0.70      0.91      0.79        46
+     Average       0.92      0.82      0.87       122
+        Good       0.90      0.88      0.89        40
+
+    accuracy                           0.85       208
+   macro avg       0.84      0.87      0.85       208
+weighted avg       0.87      0.85      0.85       208
+
+Confusion matrix (rows = actual, columns = predicted)
+         Poor  Average  Good
+Poor       42        4     0
+Average    18      100     4
+Good        0        5    35
 
 ============================================================
 Random Forest (tuned)
               precision    recall  f1-score   support
 
-        Poor       0.74      0.91      0.82        46
-     Average       0.92      0.83      0.87       122
+        Poor       0.71      0.87      0.78        46
+     Average       0.90      0.82      0.86       122
         Good       0.85      0.88      0.86        40
 
-    accuracy                           0.86       208
-   macro avg       0.84      0.87      0.85       208
-weighted avg       0.87      0.86      0.86       208
+    accuracy                           0.84       208
+   macro avg       0.82      0.85      0.84       208
+weighted avg       0.85      0.84      0.84       208
 
 Confusion matrix (rows = actual, columns = predicted)
          Poor  Average  Good
-Poor       42        4     0
-Average    15      101     6
+Poor       40        6     0
+Average    16      100     6
 Good        0        5    35
 
 ============================================================
@@ -166,27 +166,27 @@ Math (n=74)
               precision    recall  f1-score   support
 
         Poor       0.83      0.96      0.89        26
-     Average       0.93      0.77      0.84        35
-        Good       0.80      0.92      0.86        13
+     Average       0.96      0.77      0.86        35
+        Good       0.81      1.00      0.90        13
 
-    accuracy                           0.86        74
-   macro avg       0.85      0.89      0.86        74
-weighted avg       0.87      0.86      0.86        74
+    accuracy                           0.88        74
+   macro avg       0.87      0.91      0.88        74
+weighted avg       0.89      0.88      0.88        74
 
 
 Portuguese (n=134)
               precision    recall  f1-score   support
 
-        Poor       0.60      0.90      0.72        20
-     Average       0.95      0.82      0.88        87
+        Poor       0.58      0.90      0.71        20
+     Average       0.95      0.80      0.87        87
         Good       0.86      0.93      0.89        27
 
-    accuracy                           0.85       134
-   macro avg       0.80      0.88      0.83       134
-weighted avg       0.88      0.85      0.86       134
+    accuracy                           0.84       134
+   macro avg       0.80      0.88      0.82       134
+weighted avg       0.87      0.84      0.85       134
 
 Selected model accuracy by group (test set)
-  sex=F: 0.874 (n=119)
-  sex=M: 0.831 (n=89)
+  sex=F: 0.866 (n=119)
+  sex=M: 0.843 (n=89)
   school=GP: 0.853 (n=143)
   school=MS: 0.862 (n=65)
