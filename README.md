@@ -301,4 +301,10 @@ The tests use a small model trained on made-up data, plus a check of your saved 
 
 ## 19. Screenshots
 
-_TODO: add screenshots of the dashboard, single prediction, batch prediction, model evaluation, history and Swagger UI._
+<img width="745" height="373" alt="image" src="https://github.com/user-attachments/assets/1891ace7-9dab-445f-bc2a-327844853d01" />
+<img width="731" height="356" alt="image" src="https://github.com/user-attachments/assets/5448aca6-ba73-428f-9d7b-bae393822954" />
+<img width="719" height="269" alt="image" src="https://github.com/user-attachments/assets/46be2182-6552-47ba-b714-7d2446a0a5b5" />
+<img width="740" height="377" alt="image" src="https://github.com/user-attachments/assets/eb9830fb-132e-4f78-94f8-a6db9d56352e" />
+<img width="773" height="330" alt="image" src="https://github.com/user-attachments/assets/bf676d8a-c26a-451a-ac37-2ad165bb3fbc" />
+<img width="760" height="340" alt="image" src="https://github.com/user-attachments/assets/330f9cb9-5ef5-4fc1-95c7-1d92f9fa392b" />
+<img width="734" height="367" alt="image" src="https://github.com/user-attachments/assets/511bf483-6e9e-4900-b76e-666109c6defe" />
