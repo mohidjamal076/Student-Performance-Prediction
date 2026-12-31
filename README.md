@@ -124,15 +124,18 @@ Metrics: accuracy, macro precision, macro recall, macro F1, weighted F1, classif
 
 Models are compared with 5-fold grouped cross-validation, repeated 5 times. The test set is not used to select or tune models.
 
-_TODO: copy the values from `reports/model_comparison.csv`_
+| Model | Version | CV macro F1 | Test accuracy | Test macro F1 | Test Poor recall |
+|---|---|---|---|---|---|
+| Random Forest | tuned | 0.864 | 0.841 | 0.836 | 0.870 |
+| SVM | tuned | 0.863 | 0.851 | 0.853 | 0.913 |
+| Random Forest | original | 0.863 | 0.861 | 0.862 | 0.913 |
+| **Logistic Regression (selected)** | original | 0.863 | 0.856 | 0.855 | 0.935 |
+| SVM | original | 0.842 | 0.846 | 0.848 | 0.935 |
+| KNN | tuned | 0.836 | 0.875 | 0.873 | 0.696 |
+| Decision Tree | original | 0.829 | 0.817 | 0.820 | 0.783 |
+| KNN | original | 0.815 | 0.827 | 0.824 | 0.674 |
 
-| Model | CV macro F1 | Test macro F1 |
-|---|---|---|
-| Logistic Regression (selected, default settings) | 0.863 | 0.855 |
-| KNN (tuned) | 0.836 | |
-| Decision Tree | | |
-| Random Forest (tuned) | 0.864 | |
-| SVM (tuned) | 0.863 | |
+The full results are in `reports/model_comparison.csv`.
 
 ## 9. Hyperparameter tuning
 
@@ -159,6 +162,8 @@ Best parameters and before/after scores are saved in `reports/tuning_results.csv
 **Logistic Regression** with default `C` and balanced class weights.
 
 - **Performance:** its cross-validation macro F1 (0.863) is close to the tuned alternatives, and test macro F1 is 0.855.
+- **Against Random Forest:** the tuned forest scored only 0.001 higher in cross-validation, too small a margin to justify a more complex model.
+- **Against KNN:** tuned KNN has the highest test scores, but its cross-validation score is lower (0.836) and it finds far fewer Poor students (recall 0.696). Test scores are not used for selection.
 - **Class-wise:** it has high recall for Poor students (0.935), the group the system most needs to find.
 - **Complexity:** it is the simplest and most interpretable of the five models.
 - **Generalization:** cross-validation and test scores are close.
@@ -296,11 +301,4 @@ The tests use a small model trained on made-up data, plus a check of your saved 
 
 ## 19. Screenshots
 
-<img width="1548" height="858" alt="image" src="https://github.com/user-attachments/assets/5a032559-3f65-4ed6-8b71-2e9ea6f50373" />
-<img width="1480" height="808" alt="image" src="https://github.com/user-attachments/assets/95cc7cc9-7aeb-4116-80ad-3b24adf78c2d" />
-<img width="1480" height="568" alt="image" src="https://github.com/user-attachments/assets/dd1a46a5-f66e-44c6-86be-843f4c14d3a4" />
-<img width="1507" height="757" alt="image" src="https://github.com/user-attachments/assets/c140ed04-d64d-44ce-bff3-4aabe2271f99" />
-<img width="1521" height="655" alt="image" src="https://github.com/user-attachments/assets/1c480ce9-14ab-4a26-9285-f7e846c0c7f0" />
-<img width="1501" height="630" alt="image" src="https://github.com/user-attachments/assets/ec0f0140-a27b-4bb5-9c60-32d093599c6a" />
-<img width="1479" height="754" alt="image" src="https://github.com/user-attachments/assets/01c63618-c4b5-4a5e-9daf-db1824bcb49f" />
-
+_TODO: add screenshots of the dashboard, single prediction, batch prediction, model evaluation, history and Swagger UI._
