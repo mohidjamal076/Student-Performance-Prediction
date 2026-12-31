@@ -102,8 +102,6 @@ All fitted steps are inside a scikit-learn `Pipeline`, so they learn from traini
 
 Features are chosen by forward selection on the training data. One is kept only if it raises mean cross-validation macro F1 across the five models by at least 0.002.
 
-**Features kept:** _TODO: copy from `reports/feature_selection.csv`_
-
 ## 7. Models
 
 | Algorithm | Strength | Weakness |
